@@ -65,6 +65,7 @@ public final class InitClient {
 	}
 
 	public static void init() {
+		org.mtr.mod.packet.ClientBridge.register(new org.mtr.mod.client.ClientHandlerImpl());
 		KeyBindings.init();
 		Init.writeFromClient();
 

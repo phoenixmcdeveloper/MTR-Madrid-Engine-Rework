@@ -12,7 +12,6 @@ import org.mtr.mapping.holder.ServerWorld;
 import org.mtr.mapping.tool.PacketBufferReceiver;
 import org.mtr.mod.Init;
 import org.mtr.mod.block.BlockNode;
-import org.mtr.mod.client.MinecraftClientData;
 
 import javax.annotation.Nonnull;
 
@@ -38,9 +37,7 @@ public final class PacketDeleteData extends PacketRequestResponseBase {
 
 	@Override
 	protected void runClientInbound(JsonReader jsonReader) {
-		final DeleteDataResponse deleteDataResponse = new DeleteDataResponse(jsonReader);
-		deleteDataResponse.write(MinecraftClientData.getInstance());
-		deleteDataResponse.write(MinecraftClientData.getDashboardInstance());
+		ClientBridge.get().deleteData(jsonReader);
 	}
 
 	@Override

@@ -28,6 +28,6 @@ public final class PacketOpenPIDSConfigScreen extends PacketHandler {
 
 	@Override
 	public void runClient() {
-		ClientPacketHelper.openPIDSConfigScreen(blockPos, maxArrivals);
+		ClientBridge.get().openPIDSConfigScreen(blockPos, maxArrivals);
 	}
 }

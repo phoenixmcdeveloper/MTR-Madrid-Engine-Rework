@@ -1,7 +1,6 @@
 package org.mtr.mod.packet;
 
 import org.mtr.core.data.TransportMode;
-import org.mtr.core.operation.ListDataResponse;
 import org.mtr.core.serializer.JsonReader;
 import org.mtr.core.serializer.ReaderBase;
 import org.mtr.core.serializer.SerializedDataBase;
@@ -13,7 +12,6 @@ import org.mtr.mapping.holder.ServerPlayerEntity;
 import org.mtr.mapping.holder.ServerWorld;
 import org.mtr.mapping.tool.PacketBufferReceiver;
 import org.mtr.mapping.tool.PacketBufferSender;
-import org.mtr.mod.client.MinecraftClientData;
 
 import javax.annotation.Nonnull;
 
@@ -54,8 +52,7 @@ public final class PacketOpenDashboardScreen extends PacketRequestResponseBase {
 
 	@Override
 	protected void runClientInbound(JsonReader jsonReader) {
-		new ListDataResponse(jsonReader, MinecraftClientData.getDashboardInstance()).write();
-		ClientPacketHelper.openDashboardScreen(transportMode, screenType, dataId);
+		ClientBridge.get().openDashboardScreen(jsonReader, transportMode, screenType, dataId);
 	}
 
 	@Override

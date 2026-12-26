@@ -1,6 +1,6 @@
 package org.mtr.mod.packet;
 
-import org.mtr.core.data.PathData;
+import org.mtr.core.data.ClientData;
 import org.mtr.core.data.Rail;
 import org.mtr.core.data.SignalModification;
 import org.mtr.core.operation.UpdateDataRequest;
@@ -13,8 +13,6 @@ import org.mtr.mapping.holder.ServerWorld;
 import org.mtr.mapping.mapper.MinecraftServerHelper;
 import org.mtr.mapping.tool.PacketBufferReceiver;
 import org.mtr.mod.Init;
-import org.mtr.mod.client.DynamicTextureCache;
-import org.mtr.mod.client.MinecraftClientData;
 
 import javax.annotation.Nonnull;
 
@@ -34,7 +32,7 @@ public final class PacketUpdateData extends PacketRequestResponseBase {
 
 	@Override
 	protected void runClientInbound(JsonReader jsonReader) {
-		update(jsonReader);
+		ClientBridge.get().updateData(jsonReader);
 	}
 
 	@Override
@@ -44,7 +42,7 @@ public final class PacketUpdateData extends PacketRequestResponseBase {
 
 	@Override
 	protected SerializedDataBase getDataInstance(JsonReader jsonReader) {
-		return new UpdateDataRequest(jsonReader, new MinecraftClientData());
+		return new UpdateDataRequest(jsonReader, new ClientData());
 	}
 
 	@Nonnull
@@ -59,22 +57,14 @@ public final class PacketUpdateData extends PacketRequestResponseBase {
 	}
 
 	public static void sendDirectlyToServerRail(ServerWorld serverWorld, Rail rail) {
-		new PacketUpdateData(new UpdateDataRequest(new MinecraftClientData()).addRail(rail)).runServerOutbound(serverWorld, null);
+		new PacketUpdateData(new UpdateDataRequest(new ClientData()).addRail(rail)).runServerOutbound(serverWorld, null);
 	}
 
 	public static void sendDirectlyToServerSignalModification(ServerWorld serverWorld, SignalModification signalModification) {
-		new PacketUpdateData(new UpdateDataRequest(new MinecraftClientData()).addSignalModification(signalModification)).runServerOutbound(serverWorld, null);
+		new PacketUpdateData(new UpdateDataRequest(new ClientData()).addSignalModification(signalModification)).runServerOutbound(serverWorld, null);
 	}
 
 	public static void sendDirectlyToClientDepotUpdate(ServerWorld serverWorld, UpdateDataResponse updateDataResponse) {
 		MinecraftServerHelper.iteratePlayers(serverWorld, serverPlayerEntityNew -> Init.REGISTRY.sendPacketToClient(serverPlayerEntityNew, new PacketUpdateData(Utilities.getJsonObjectFromData(updateDataResponse).toString())));
-	}
-
-	private static void update(JsonReader jsonReader) {
-		final MinecraftClientData minecraftClientData = MinecraftClientData.getInstance();
-		new UpdateDataResponse(jsonReader, minecraftClientData).write();
-		new UpdateDataResponse(jsonReader, MinecraftClientData.getDashboardInstance()).write();
-		minecraftClientData.vehicles.forEach(vehicle -> PathData.writePathCache(vehicle.vehicleExtraData.immutablePath, new MinecraftClientData(), vehicle.getTransportMode()));
-		DynamicTextureCache.instance.refresh();
 	}
 }

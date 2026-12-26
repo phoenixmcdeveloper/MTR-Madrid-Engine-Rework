@@ -4,27 +4,25 @@ import org.mtr.libraries.it.unimi.dsi.fastutil.objects.ObjectArrayList;
 import org.mtr.mapping.registry.PacketHandler;
 import org.mtr.mapping.tool.PacketBufferReceiver;
 import org.mtr.mapping.tool.PacketBufferSender;
-import org.mtr.mod.client.MinecraftClientData;
 import org.mtr.mod.data.RailAction;
-import org.mtr.mod.screen.DashboardListItem;
 
 public final class PacketBroadcastRailActions extends PacketHandler {
 
 	private final ObjectArrayList<RailAction> railActions;
-	private final ObjectArrayList<DashboardListItem> dashboardListItems;
+	private final ObjectArrayList<RailActionSummary> summaries;
 
 	public PacketBroadcastRailActions(PacketBufferReceiver packetBufferReceiver) {
 		railActions = new ObjectArrayList<>();
-		dashboardListItems = new ObjectArrayList<>();
+		summaries = new ObjectArrayList<>();
 		final int actionCount = packetBufferReceiver.readInt();
 		for (int i = 0; i < actionCount; i++) {
-			dashboardListItems.add(new DashboardListItem(packetBufferReceiver.readLong(), packetBufferReceiver.readString(), packetBufferReceiver.readInt()));
+			summaries.add(new RailActionSummary(packetBufferReceiver.readLong(), packetBufferReceiver.readString(), packetBufferReceiver.readInt()));
 		}
 	}
 
 	public PacketBroadcastRailActions(ObjectArrayList<RailAction> railActions) {
 		this.railActions = railActions;
-		dashboardListItems = new ObjectArrayList<>();
+		summaries = new ObjectArrayList<>();
 	}
 
 	@Override
@@ -39,7 +37,6 @@ public final class PacketBroadcastRailActions extends PacketHandler {
 
 	@Override
 	public void runClient() {
-		MinecraftClientData.getInstance().railActions.clear();
-		MinecraftClientData.getInstance().railActions.addAll(dashboardListItems);
+		ClientBridge.get().setRailActions(summaries);
 	}
 }

@@ -24,6 +24,6 @@ public final class PacketOpenBlockEntityScreen extends PacketHandler {
 
 	@Override
 	public void runClient() {
-		ClientPacketHelper.openBlockEntityScreen(blockPos);
+		ClientBridge.get().openBlockEntityScreen(blockPos);
 	}
 }

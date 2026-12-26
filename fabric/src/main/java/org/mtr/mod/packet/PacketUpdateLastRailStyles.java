@@ -2,7 +2,6 @@ package org.mtr.mod.packet;
 
 import org.mtr.core.data.Rail;
 import org.mtr.core.data.TransportMode;
-import org.mtr.core.operation.UpdateDataRequest;
 import org.mtr.core.tool.EnumHelper;
 import org.mtr.core.tool.Utilities;
 import org.mtr.libraries.it.unimi.dsi.fastutil.objects.Object2ObjectAVLTreeMap;
@@ -14,9 +13,6 @@ import org.mtr.mapping.holder.ServerPlayerEntity;
 import org.mtr.mapping.registry.PacketHandler;
 import org.mtr.mapping.tool.PacketBufferReceiver;
 import org.mtr.mapping.tool.PacketBufferSender;
-import org.mtr.mod.InitClient;
-import org.mtr.mod.client.CustomResourceLoader;
-import org.mtr.mod.client.MinecraftClientData;
 
 import java.util.UUID;
 import java.util.stream.Collectors;
@@ -26,6 +22,7 @@ public final class PacketUpdateLastRailStyles extends PacketHandler {
 	private final TransportMode transportMode;
 	private final ObjectArrayList<String> styles;
 
+	public static final String DEFAULT_RAIL_ID = "default";
 	public static final Cache SERVER_CACHE = new Cache();
 	public static final Cache CLIENT_CACHE = new Cache();
 
@@ -74,7 +71,7 @@ public final class PacketUpdateLastRailStyles extends PacketHandler {
 				return false;
 			} else {
 				if (modifyRail) {
-					InitClient.REGISTRY_CLIENT.sendPacketToServer(new PacketUpdateData(new UpdateDataRequest(MinecraftClientData.getInstance()).addRail(getRailWithLastStyles(uuid, rail))));
+					ClientBridge.get().updateRail(getRailWithLastStyles(uuid, rail));
 				}
 				return true;
 			}
@@ -100,7 +97,7 @@ public final class PacketUpdateLastRailStyles extends PacketHandler {
 		private static Object2ObjectAVLTreeMap<TransportMode, ObjectArrayList<String>> getDefaultStyles() {
 			final Object2ObjectAVLTreeMap<TransportMode, ObjectArrayList<String>> stylesForTransportMode = new Object2ObjectAVLTreeMap<>();
 			for (final TransportMode transportMode : TransportMode.values()) {
-				stylesForTransportMode.put(transportMode, transportMode == TransportMode.BOAT ? new ObjectArrayList<>() : ObjectArrayList.of(CustomResourceLoader.DEFAULT_RAIL_ID));
+				stylesForTransportMode.put(transportMode, transportMode == TransportMode.BOAT ? new ObjectArrayList<>() : ObjectArrayList.of(DEFAULT_RAIL_ID));
 			}
 			return stylesForTransportMode;
 		}

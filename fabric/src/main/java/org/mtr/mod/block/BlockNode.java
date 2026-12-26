@@ -1,5 +1,6 @@
 package org.mtr.mod.block;
 
+import org.mtr.mod.packet.ClientBridge;
 import org.mtr.core.data.Rail;
 import org.mtr.core.data.TransportMode;
 import org.mtr.core.tool.Angle;
@@ -12,7 +13,6 @@ import org.mtr.mod.Init;
 import org.mtr.mod.Items;
 import org.mtr.mod.client.MinecraftClientData;
 import org.mtr.mod.generated.lang.TranslationProvider;
-import org.mtr.mod.packet.ClientPacketHelper;
 import org.mtr.mod.packet.PacketDeleteData;
 
 import javax.annotation.Nonnull;
@@ -44,7 +44,7 @@ public class BlockNode extends BlockWaterloggable implements DirectionHelper, Wa
 			if (railAndBlockPos == null) {
 				return ActionResult.FAIL;
 			} else {
-				ClientPacketHelper.openRailShapeModifierScreen(railAndBlockPos.left().getHexId());
+				ClientBridge.get().openRailShapeModifierScreen(railAndBlockPos.left().getHexId());
 				return ActionResult.SUCCESS;
 			}
 		} else {

@@ -8,7 +8,6 @@ import org.mtr.mapping.registry.PacketHandler;
 import org.mtr.mapping.tool.PacketBufferReceiver;
 import org.mtr.mapping.tool.PacketBufferSender;
 import org.mtr.mod.Init;
-import org.mtr.mod.client.MinecraftClientData;
 import org.mtr.mod.data.PersistentStateData;
 
 import java.util.Random;
@@ -56,7 +55,7 @@ public final class PacketCheckRouteIdHasDisabledAnnouncements extends PacketHand
 
 	@Override
 	public void runClient() {
-		MinecraftClientData.getInstance().setRouteIdHasDisabledAnnouncements(routeId, isDisabled);
+		ClientBridge.get().setRouteIdHasDisabledAnnouncements(routeId, isDisabled);
 		final Consumer<Boolean> callback = CALLBACKS.remove(callbackId);
 		if (callback != null) {
 			callback.accept(isDisabled);

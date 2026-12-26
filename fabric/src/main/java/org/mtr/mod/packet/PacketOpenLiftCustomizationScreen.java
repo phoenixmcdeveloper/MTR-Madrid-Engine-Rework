@@ -24,6 +24,6 @@ public final class PacketOpenLiftCustomizationScreen extends PacketHandler {
 
 	@Override
 	public void runClient() {
-		ClientPacketHelper.openLiftCustomizationScreen(blockPos);
+		ClientBridge.get().openLiftCustomizationScreen(blockPos);
 	}
 }

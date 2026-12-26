@@ -23,6 +23,6 @@ public final class PacketOpenTicketMachineScreen extends PacketHandler {
 
 	@Override
 	public void runClient() {
-		ClientPacketHelper.openTicketMachineScreen(balance);
+		ClientBridge.get().openTicketMachineScreen(balance);
 	}
 }

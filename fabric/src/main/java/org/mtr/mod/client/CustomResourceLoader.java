@@ -41,7 +41,7 @@ public class CustomResourceLoader {
 	public static final OptimizedRendererWrapper OPTIMIZED_RENDERER_WRAPPER = new OptimizedRendererWrapper();
 	public static final String CUSTOM_RESOURCES_ID = "mtr_custom_resources";
 	public static final String CUSTOM_RESOURCES_PENDING_MIGRATION_ID = "mtr_custom_resources_pending_migration";
-	public static final String DEFAULT_RAIL_ID = "default";
+	public static final String DEFAULT_RAIL_ID = org.mtr.mod.packet.PacketUpdateLastRailStyles.DEFAULT_RAIL_ID;
 	public static final String DEFAULT_RAIL_3D_ID = "default_3d";
 	public static final String DEFAULT_RAIL_3D_SIDING_ID = "default_3d_siding";
 	public static final String DEFAULT_LIFT_TRANSPARENT_ID = "default_transparent";
